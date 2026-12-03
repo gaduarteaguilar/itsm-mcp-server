@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 10, "method": "prompts/get", "params": {"name": "draft_user_update", "arguments": {"incident_id": "INC0012345", "priority": "P2", "status_text": "Engineer on site, replacing faulty router."}}}

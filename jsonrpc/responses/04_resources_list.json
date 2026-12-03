@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": {
+    "resources": [
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "description": "Describe the SLA response and resolution targets for each priority.",
+        "mimeType": "text/plain",
+        "name": "sla_policy",
+        "uri": "itsm://sla-policy"
+      }
+    ]
+  }
+}

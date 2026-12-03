@@ -1,0 +1,19 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"priority\":\"P2\",\"resolution_target\":480,\"percentage_used\":83.3,\"status\":\"At risk\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "priority": "P2",
+      "resolution_target": 480,
+      "percentage_used": 83.3,
+      "status": "At risk"
+    }
+  }
+}

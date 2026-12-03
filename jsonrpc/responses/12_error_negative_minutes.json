@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "result": {
+    "content": [
+      {
+        "text": "Error calling tool 'check_sla_status': minutes_open cannot be negative.",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  }
+}

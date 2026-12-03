@@ -1,0 +1,72 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "description": "Return the incident priority (P1 to P4) from impact and urgency.",
+        "inputSchema": {
+          "properties": {
+            "impact": {
+              "type": "string",
+              "description": "How widely the incident affects the business: High, Medium or Low."
+            },
+            "urgency": {
+              "type": "string",
+              "description": "How quickly the incident needs fixing: High, Medium or Low."
+            }
+          },
+          "required": [
+            "impact",
+            "urgency"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "calculate_incident_priority",
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "title": "Calculate Incident Priority"
+      },
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "description": "Return the resolution target, percentage used and SLA status for an incident.",
+        "inputSchema": {
+          "properties": {
+            "priority": {
+              "type": "string",
+              "description": "The incident priority: P1, P2, P3 or P4."
+            },
+            "minutes_open": {
+              "type": "integer",
+              "description": "Minutes since the incident was logged, such as 300."
+            }
+          },
+          "required": [
+            "priority",
+            "minutes_open"
+          ],
+          "type": "object",
+          "additionalProperties": false
+        },
+        "name": "check_sla_status",
+        "outputSchema": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "title": "Check Sla Status"
+      }
+    ]
+  }
+}

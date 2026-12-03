@@ -1,0 +1,1 @@
+{"jsonrpc": "2.0", "id": 9, "method": "prompts/get", "params": {"name": "summarise_incident_for_handover", "arguments": {"incident_id": "INC0012345", "category": "network", "priority": "P2", "minutes_open": "400", "summary": "Site WAN link down at Perth camp; ISP ticket raised."}}}

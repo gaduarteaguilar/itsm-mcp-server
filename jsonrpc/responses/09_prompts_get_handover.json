@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 9,
+  "result": {
+    "description": "Prepare a request for a structured shift-handover note.",
+    "messages": [
+      {
+        "content": {
+          "text": "Write a shift-handover note for incident INC0012345.\nCategory: network. Priority: P2. Open for 400 minutes.\nSummary so far: Site WAN link down at Perth camp; ISP ticket raised.\nUse these headings: Current status, Actions taken, Next steps, SLA risk. Keep it short and factual.",
+          "type": "text"
+        },
+        "role": "user"
+      }
+    ]
+  }
+}

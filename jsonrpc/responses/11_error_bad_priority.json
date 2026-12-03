@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 11,
+  "result": {
+    "content": [
+      {
+        "text": "Error calling tool 'check_sla_status': Priority must be P1, P2, P3 or P4.",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  }
+}

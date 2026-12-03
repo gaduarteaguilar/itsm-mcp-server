@@ -1,0 +1,18 @@
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": {
+    "content": [
+      {
+        "text": "{\"impact\":\"High\",\"urgency\":\"Medium\",\"priority\":\"P2\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "impact": "High",
+      "urgency": "Medium",
+      "priority": "P2"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "contents": [
+      {
+        "mimeType": "text/plain",
+        "text": "Runbook: network\n1. Confirm which users, sites or devices are affected.\n2. Check link lights, cabling and the local switch or Wi-Fi access point.\n3. Run ping and ipconfig /all to test connectivity, DNS and DHCP.\n4. Escalate to the network team if more than one user is affected.",
+        "uri": "itsm://runbooks/network"
+      }
+    ]
+  }
+}

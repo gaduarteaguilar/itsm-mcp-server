@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 10,
+  "result": {
+    "description": "Prepare a request for a plain-language update to the affected user.",
+    "messages": [
+      {
+        "content": {
+          "text": "Write a short, friendly status update for the user affected by incident INC0012345.\nPriority: P2. Current status: Engineer on site, replacing faulty router.\nUse plain language with no technical jargon. Say what is happening, what the user can do now, and when they will hear from us next.",
+          "type": "text"
+        },
+        "role": "user"
+      }
+    ]
+  }
+}

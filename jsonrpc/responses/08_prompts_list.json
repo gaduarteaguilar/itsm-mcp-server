@@ -1,0 +1,63 @@
+{
+  "jsonrpc": "2.0",
+  "id": 8,
+  "result": {
+    "prompts": [
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "arguments": [
+          {
+            "name": "incident_id",
+            "required": true
+          },
+          {
+            "name": "category",
+            "required": true
+          },
+          {
+            "name": "priority",
+            "required": true
+          },
+          {
+            "description": "Provide a value matching the following JSON schema: {\"type\":\"integer\"}. Encode non-string values as JSON.",
+            "name": "minutes_open",
+            "required": true
+          },
+          {
+            "name": "summary",
+            "required": true
+          }
+        ],
+        "description": "Prepare a request for a structured shift-handover note.",
+        "name": "summarise_incident_for_handover"
+      },
+      {
+        "_meta": {
+          "fastmcp": {
+            "tags": []
+          }
+        },
+        "arguments": [
+          {
+            "name": "incident_id",
+            "required": true
+          },
+          {
+            "name": "priority",
+            "required": true
+          },
+          {
+            "name": "status_text",
+            "required": true
+          }
+        ],
+        "description": "Prepare a request for a plain-language update to the affected user.",
+        "name": "draft_user_update"
+      }
+    ]
+  }
+}
