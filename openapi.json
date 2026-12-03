@@ -1,0 +1,239 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ITSM Incident Priority and SLA API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Root",
+        "description": "Describe the service and link to its documentation.",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/priority": {
+      "get": {
+        "summary": "Get Priority",
+        "description": "Calculate the incident priority from impact and urgency.",
+        "operationId": "get_priority_priority_get",
+        "parameters": [
+          {
+            "name": "impact",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Impact"
+            }
+          },
+          {
+            "name": "urgency",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Urgency"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PriorityResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sla-check": {
+      "get": {
+        "summary": "Get Sla Check",
+        "description": "Check how much of the resolution target an incident has used.",
+        "operationId": "get_sla_check_sla_check_get",
+        "parameters": [
+          {
+            "name": "priority",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Priority"
+            }
+          },
+          {
+            "name": "minutes_open",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Minutes Open"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SlaResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PriorityResponse": {
+        "properties": {
+          "impact": {
+            "type": "string",
+            "title": "Impact",
+            "description": "Business impact: High, Medium or Low"
+          },
+          "urgency": {
+            "type": "string",
+            "title": "Urgency",
+            "description": "How quickly it needs fixing: High, Medium or Low"
+          },
+          "priority": {
+            "type": "string",
+            "title": "Priority",
+            "description": "Calculated incident priority, P1 to P4"
+          }
+        },
+        "type": "object",
+        "required": [
+          "impact",
+          "urgency",
+          "priority"
+        ],
+        "title": "PriorityResponse"
+      },
+      "SlaResponse": {
+        "properties": {
+          "priority": {
+            "type": "string",
+            "title": "Priority",
+            "description": "Incident priority, P1 to P4"
+          },
+          "resolution_target": {
+            "type": "integer",
+            "title": "Resolution Target",
+            "description": "Resolution target in minutes"
+          },
+          "percentage_used": {
+            "type": "number",
+            "title": "Percentage Used",
+            "description": "Percentage of the resolution target used"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "Within SLA, At risk or Breached"
+          }
+        },
+        "type": "object",
+        "required": [
+          "priority",
+          "resolution_target",
+          "percentage_used",
+          "status"
+        ],
+        "title": "SlaResponse"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
